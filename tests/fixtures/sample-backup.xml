@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<smses count="24">
+  <sms protocol="0" address="+12025550111" date="1773511500000" type="1" body="Привіт! Ти вже був у Києві?" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1773511620000" type="2" body="Ні, ще ні. Хочу поїхати влітку" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1773511740000" type="1" body="Давай разом поїдемо до Києва в липні!" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1776677400000" type="1" body="Моя нова адреса: вулиця Хрещатик 22, квартира 5" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1776678060000" type="2" body="Дякую, записав" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1777723200000" type="1" body="ok" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1781208900000" type="1" body="Я сьогодні купила квитки на потяг" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1790669400000" type="1" body="У мене завтра запис до лікаря о 10 ранку" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1790669520000" type="2" body="Удачі! Напиши, як пройде" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1791037320000" type="1" body="Співбесіда на візу призначена на 15 жовтня в посольстві" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1791037500000" type="2" body="Чудово! Які документи потрібні?" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1791037860000" type="1" body="Паспорт, фото і довідка з роботи. Дуже хвилююся" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1792086000000" type="1" body="Візу схвалили!!! 🎉" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1792086060000" type="2" body="Вітаю!! Це чудова новина" contact_name="Olena Test" read="1" status="-1" />
+  <sms protocol="0" address="+12025550111" date="1792702980000" type="1" body="суперово" contact_name="Olena Test" read="1" status="-1" />
+  <mms date="1792703100000" msg_box="1" address="+12025550111~+12025550100" contact_name="Olena Test" read="1">
+    <parts><part seq="-1" ct="application/smil" text="&lt;smil/&gt;" /><part seq="0" ct="image/jpeg" name="IMG.jpg" data="/9j/4AAQSkZJRg==" /><part seq="0" ct="text/plain" text="Подивись на це фото" /></parts>
+    <addrs><addr address="+12025550111" type="137" charset="106" /><addr address="+12025550100" type="151" charset="106" /></addrs>
+  </mms>
+  <mms date="1792703160000" msg_box="2" address="+12025550111~+12025550100" contact_name="Olena Test" read="1">
+    <parts><part seq="-1" ct="application/smil" text="&lt;smil/&gt;" /><part seq="0" ct="text/plain" text="Гарно!" /></parts>
+    <addrs><addr address="+12025550100" type="137" charset="106" /><addr address="+12025550111" type="151" charset="106" /></addrs>
+  </mms>
+  <sms protocol="0" address="+12025550122" date="1770717600000" type="1" body="Are we still on for the dentist carpool Tuesday?" contact_name="Mark Example" read="1" status="-1" />
+  <sms protocol="0" address="+12025550122" date="1770717900000" type="2" body="Yes, I'll pick you up at 8" contact_name="Mark Example" read="1" status="-1" />
+  <sms protocol="0" address="+12025550122" date="1791487800000" type="1" body="Did you finish the garage shelves?" contact_name="Mark Example" read="1" status="-1" />
+  <mms date="1785596400000" msg_box="1" address="+12025550111~+12025550122~+12025550100" contact_name="Olena Test, Mark Example" read="1">
+    <parts><part seq="-1" ct="application/smil" text="&lt;smil/&gt;" /><part seq="0" ct="text/plain" text="Hike on Saturday at 7am, meet at the trailhead" /></parts>
+    <addrs><addr address="+12025550122" type="137" charset="106" /><addr address="+12025550111" type="151" charset="106" /><addr address="+12025550100" type="151" charset="106" /></addrs>
+  </mms>
+  <mms date="1785596520000" msg_box="2" address="+12025550122~+12025550111~+12025550100" contact_name="Mark Example, Olena Test" read="1">
+    <parts><part seq="-1" ct="application/smil" text="&lt;smil/&gt;" /><part seq="0" ct="text/plain" text="I'm in" /></parts>
+    <addrs><addr address="+12025550100" type="137" charset="106" /><addr address="+12025550122" type="151" charset="106" /><addr address="+12025550111" type="151" charset="106" /></addrs>
+  </mms>
+  <mms date="1785927600000" msg_box="1" address="+12025550122~+12025550133~+12025550100" contact_name="Mark Example, Taras Sample" read="1">
+    <parts><part seq="-1" ct="application/smil" text="&lt;smil/&gt;" /><part seq="0" ct="text/plain" text="Budget review moved to Friday" /></parts>
+    <addrs><addr address="+12025550133" type="137" charset="106" /><addr address="+12025550122" type="151" charset="106" /><addr address="+12025550100" type="151" charset="106" /></addrs>
+  </mms>
+  <sms protocol="0" address="+12025550111" date="1792742400000" type="3" body="unsent draft" contact_name="Olena Test" read="1" status="-1" />
+</smses>

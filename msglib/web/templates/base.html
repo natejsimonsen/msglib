@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Messages{% endblock %}</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --text: #1d1c1a; --muted: #6b6862; --line: #e3e0da;
+  --accent: #2f6f62; --mine: #dcebe6; --theirs: #ffffff; --hl: #fff1b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #201f1d; --text: #ecebe7; --muted: #9a968e; --line: #34322e;
+          --accent: #7cc2b0; --mine: #22403a; --theirs: #2a2926; --hl: #4a4220; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+       font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+header { display: flex; gap: 12px; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+header a.home { font-weight: 650; text-decoration: none; color: var(--text); }
+header .sub { color: var(--muted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+.muted { color: var(--muted); font-size: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
+.meta { color: var(--muted); font-size: 13px; }
+.en { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.en::before { content: "EN · "; font-size: 11px; letter-spacing: .04em; }
+input, button { font: inherit; }
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header><a class="home" href="/">Messages</a><span class="sub">{% block sub %}local library{% endblock %}</span></header>
+<main>{% block main %}{% endblock %}</main>
+</body>
+</html>

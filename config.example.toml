@@ -1,0 +1,46 @@
+# Copy to ~/MessageLibrary/config.toml (or set MSGLIB_CONFIG) and edit.
+# Everything runs on this Mac through Ollama; nothing here points at a cloud service.
+
+[paths]
+root = "~/MessageLibrary"          # library.db, inbox/, processed/, logs/
+
+[models]
+# gemma4 does both jobs: on 16 GB only one large model fits, and the live
+# translator keeps it loaded, so sharing it means it is never evicted.
+agent = "gemma4:12b"
+translate = "gemma4:12b"
+embed = "bge-m3"
+num_ctx = 8192                     # must match the translator server, or Ollama reloads the model
+agent_temperature = 0.3
+translate_temperature = 0.1
+
+[ollama]
+url = "http://127.0.0.1:11434"     # used directly for embeddings
+
+[gpu]
+# Large-model calls go through the live translator's /api/chat proxy, which queues
+# them behind live translations. Leave url empty to call Ollama directly.
+url = "http://100.117.42.14:8787"
+token = ""                         # the translator's token (server/config.json)
+
+[web]
+hosts = ["127.0.0.1", "100.117.42.14"]   # loopback + this Mac's Tailscale address; never 0.0.0.0
+port = 8765
+
+[import]
+default_region = "US"
+# Group chats are skipped unless opted in here. Backups have no group names, so a group's
+# title is its members' names ("Mark Example, Olena Test"). An entry matches when it is part
+# of that title or the same names in any order (case-insensitive). `msglib groups` lists
+# the skipped titles to copy from.
+group_chats = []
+# Your own number(s). Learned from sent MMS too, so this is only a fallback.
+my_numbers = []
+
+[backup]
+# SMS Backup & Restore files land on this host; sync pulls new ones, and
+# library snapshots are pushed back. Leave host empty to only use the local inbox/.
+host = ""                          # e.g. "nate@100.76.49.96"
+inbox = "msglib/inbox"             # remote folder with sms-*.xml
+snapshots = "msglib/snapshots"     # remote folder for daily library.db copies
+keep_snapshots = 14

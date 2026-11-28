@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block head %}
+<style>
+form { display: flex; gap: 8px; }
+form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+             background: var(--panel); color: var(--text); }
+form button { padding: 0 18px; border: 0; border-radius: 12px; background: var(--accent); color: var(--bg); font-weight: 600; }
+form button:disabled { opacity: .5; }
+#answer { margin: 18px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#answer:empty { display: none; }
+#steps { color: var(--muted); font-size: 13px; font-family: ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+#cites h2, .chats h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 4px; }
+a.cardlink { display: block; color: inherit; text-decoration: none; }
+.chats a { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line);
+           text-decoration: none; color: var(--text); }
+.chats .n { color: var(--muted); font-size: 14px; white-space: nowrap; }
+</style>
+{% endblock %}
+{% block main %}
+<form id="f">
+  <input id="q" name="q" placeholder="Ask about your messages…" autocomplete="off" autofocus>
+  <button id="go">Ask</button>
+</form>
+<div id="steps"></div>
+<div id="answer"></div>
+<div id="cites"></div>
+
+<div class="chats">
+  <h2>Chats</h2>
+  {% for c in chats %}
+  <a href="/conversation/{{ c.id }}"><span>{{ c.title }}</span><span class="n">{{ c.n }}</span></a>
+  {% else %}
+  <p class="muted">Nothing imported yet. Run <code>msglib sync</code>.</p>
+  {% endfor %}
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Just enough markdown for answers: links to messages, bold, bullets.
+function render(md) {
+  let h = esc(md);
+  h = h.replace(/\[([^\]]+)\]\(\/?message\/(\d+)\)/g, '<a href="/message/$2">$1</a>');
+  h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  h = h.replace(/^\s*[*-] /gm, "• ");
+  return h;
+}
+
+function card(m) {
+  return `<a class="cardlink" href="/message/${m.id}"><div class="card">
+    <div class="meta">${esc(m.sender)} · ${esc(m.time)} · ${esc(m.conversation)}</div>
+    <div>${esc(m.text || (m.attachment ? "[attachment]" : ""))}</div>
+    ${m.english ? `<div class="en">${esc(m.english)}</div>` : ""}</div></a>`;
+}
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const q = $("q").value.trim();
+  if (!q) return;
+  $("go").disabled = true;
+  $("answer").textContent = ""; $("cites").innerHTML = ""; $("steps").textContent = "Thinking…";
+  let text = "", steps = [];
+  try {
+    const resp = await fetch("/ask?q=" + encodeURIComponent(q));
+    const reader = resp.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const ev = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
+        if (ev.t === "tool") { steps.push(ev.v); $("steps").textContent = steps.join("\n"); }
+        else if (ev.t === "text") { text += ev.v; $("answer").innerHTML = render(text); }
+        else if (ev.t === "cites" && ev.v.length) { $("cites").innerHTML = "<h2>Cited messages</h2>" + ev.v.map(card).join(""); }
+        else if (ev.t === "error") { $("answer").textContent = "Error: " + ev.v; }
+      }
+    }
+  } catch (err) {
+    $("answer").textContent = "Error: " + err;
+  }
+  $("go").disabled = false;
+});
+</script>
+{% endblock %}

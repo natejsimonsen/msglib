@@ -1,0 +1,14 @@
+# Never commit real messages, configs or databases
+config.toml
+*.db
+*.db-*
+*.xml
+!tests/fixtures/*.xml
+inbox/
+processed/
+logs/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store

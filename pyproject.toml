@@ -1,0 +1,38 @@
+[project]
+name = "msglib"
+version = "0.1.0"
+description = "Private, local-only searchable library of Google Messages backups with a local AI agent"
+readme = "README.md"
+authors = [
+    { name = "Nate Simonsen", email = "natejsimonsen@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "jinja2>=3.1.6",
+    "lingua-language-detector>=2.2.0",
+    "lxml>=6.2.0",
+    "ollama>=0.6.3",
+    "phonenumbers>=9.0.44",
+    "sqlite-vec>=0.1.9",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+msglib = "msglib.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ollama: needs the local Ollama models (skipped when unavailable)"]

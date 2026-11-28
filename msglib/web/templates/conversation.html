@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ conv.title }}{% endblock %}
+{% block sub %}{{ conv.title }}{% endblock %}
+{% block head %}
+<style>
+.bar { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.bar input { min-width: 0; max-width: 11em; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); }
+.msg { max-width: 85%; margin: 6px 0; padding: 8px 12px; border-radius: 14px; background: var(--theirs);
+       border: 1px solid var(--line); overflow-wrap: anywhere; scroll-margin-top: 30vh; }
+.msg.out { margin-left: auto; background: var(--mine); border-color: transparent; }
+.msg.hl { outline: 3px solid var(--hl); }
+.day { text-align: center; color: var(--muted); font-size: 13px; margin: 16px 0 6px; }
+.more { display: block; text-align: center; padding: 10px; }
+</style>
+{% endblock %}
+{% block main %}
+<form class="bar" action="/conversation/{{ conv.id }}">
+  <span class="muted">{% if conv.is_group %}Group · {% endif %}Jump to</span>
+  <input type="date" name="date" value="{{ day }}" onchange="this.form.submit()">
+</form>
+{% if first %}<a class="more" href="/conversation/{{ conv.id }}?before={{ first }}">Older</a>{% endif %}
+{% set ns = namespace(day="") %}
+{% for m in msgs %}
+  {% if m.time[:10] != ns.day %}{% set ns.day = m.time[:10] %}<div class="day">{{ ns.day }}</div>{% endif %}
+  <div class="msg {{ m.direction }}{% if m.id == highlight %} hl{% endif %}" id="m{{ m.id }}">
+    {% if conv.is_group and m.direction == "in" %}<div class="meta">{{ m.sender }}</div>{% endif %}
+    <div>{{ m.text or "" }}{% if m.attachment %} <span class="muted">[attachment]</span>{% endif %}</div>
+    {% if m.english %}<div class="en">{{ m.english }}</div>{% endif %}
+    <div class="meta">{{ m.time[11:] }}</div>
+  </div>
+{% else %}
+  <p class="muted">No messages here.</p>
+{% endfor %}
+{% if last %}<a class="more" href="/conversation/{{ conv.id }}?after={{ last }}">Newer</a>{% endif %}
+{% endblock %}
